@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Knowledge Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a5e1a 0%, #0d3d0d 100%);
+            color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #FFD700;
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-top: 10px;
+        }
+        
+        .question {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .question:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .option input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #1a5e1a;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .result {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .score {
+            font-size: 2rem;
+            color: #FFD700;
+            margin: 10px 0;
+        }
+        
+        .feedback {
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+        
+        .correct {
+            color: #4CAF50;
+        }
+        
+        .incorrect {
+            color: #f44336;
+        }
+        
+        .restart-btn {
+            padding: 12px 25px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .restart-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            color: #FFD700;
+            border-left: 4px solid #FFD700;
+            padding-left: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Islamic Knowledge Quiz</h1>
+            <p class="subtitle">Test your knowledge of Islam with this interactive quiz</p>
+        </header>
+        
+        <form id="quiz-form">
+            <h3 class="section-title">The Holy Quran</h3>
+            
+            <div class="question">
+                <div class="question-text">1. What is the first word revealed to Prophet Muhammad (PBUH) from the Quran?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="a">
+                        Iqra (Read)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="b">
+                        Salam (Peace)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="c">
+                        Qul (Say)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="d">
+                        Allah
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. How many chapters (Surahs) are there in the Holy Quran?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="a">
+                        114
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="b">
+                        30
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="c">
+                        6666
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="d">
+                        100
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">3. Which Surah is known as the "Heart of the Quran"?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="a">
+                        Surah Al-Fatihah
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="b">
+                        Surah Al-Baqarah
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="c">
+                        Surah Ya-Sin
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="d">
+                        Surah Al-Ikhlas
+                    </label>
+                </div>
+            </div>
+            
+            <h3 class="section-title">The Prophets</h3>
+            
+            <div class="question">
+                <div class="question-text">4. Which Prophet is known for his immense patience and is mentioned in the Quran as being tested with illness and hardship?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q4" value="a">
+                        Prophet Ibrahim (AS)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="b">
+                        Prophet Yusuf (AS)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="c">
+                        Prophet Ayyub (AS)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="d">
+                        Prophet Musa (AS)
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">5. Who was the father of Prophet Ismail (AS)?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q5" value="a">
+                        Prophet Isa (AS)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="b">
+                        Prophet Yusuf (AS)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="c">
+                        Prophet Ibrahim (AS)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="d">
+                        Prophet Adam (AS)
+                    </label>
+                </div>
+            </div>
+            
+            <h3 class="section-title">Pillars of Islam</h3>
+            
+            <div class="question">
+                <div class="question-text">6. What is the fifth and final pillar of Islam?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q6" value="a">
+                        Salah (Prayer)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="b">
+                        Zakat (Charity)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="c">
+                        Sawm (Fasting in Ramadan)
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="d">
+                        Hajj (Pilgrimage to Mecca)
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">7. How many times a day are Muslims required to pray?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q7" value="a">
+                        3
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="b">
+                        5
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="c">
+                        7
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="d">
+                        10
+                    </label>
+                </div>
+            </div>
+            
+            <h3 class="section-title">General Knowledge</h3>
+            
+            <div class="question">
+                <div class="question-text">8. Which city is known as the City of the Prophet?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q8" value="a">
+                        Makkah
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="b">
+                        Jerusalem
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="c">
+                        Madinah
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="d">
+                        Baghdad
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">9. What is the Islamic calendar based on?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q9" value="a">
+                        Solar cycles
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="b">
+                        Lunar cycles
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="c">
+                        Gregorian cycles
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="d">
+                        Seasonal cycles
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">10. During which month do Muslims fast from dawn to sunset?</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q10" value="a">
+                        Shawwal
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="b">
+                        Dhul-Hijjah
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="c">
+                        Muharram
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="d">
+                        Ramadan
+                    </label>
+                </div>
+            </div>
+            
+            <button type="button" class="submit-btn" id="submit-btn">Submit Answers</button>
+        </form>
+        
+        <div class="result" id="result">
+            <h2>Quiz Results</h2>
+            <div class="score">Your Score: <span id="score-value">0</span>/10</div>
+            <div class="feedback" id="feedback"></div>
+            <button class="restart-btn" id="restart-btn">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            // Correct answers
+            const correctAnswers = {
+                q1: 'a',
+                q2: 'a',
+                q3: 'c',
+                q4: 'c',
+                q5: 'c',
+                q6: 'd',
+                q7: 'b',
+                q8: 'c',
+                q9: 'b',
+                q10: 'd'
+            };
+            
+            let score = 0;
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+            
+            // Calculate score
+            for (const [question, answer] of Object.entries(correctAnswers)) {
+                if (formData.get(question) === answer) {
+                    score++;
+                }
+            }
+            
+            // Display results
+            document.getElementById('score-value').textContent = score;
+            const feedback = document.getElementById('feedback');
+            
+            if (score >= 8) {
+                feedback.innerHTML = '<span class="correct">Excellent! You have great knowledge of Islam. MashaAllah!</span>';
+            } else if (score >= 5) {
+                feedback.innerHTML = '<span class="correct">Good job! You have a decent understanding of Islamic teachings.</span>';
+            } else {
+                feedback.innerHTML = '<span class="incorrect">Keep learning! Islam is a vast ocean of knowledge.</span>';
+            }
+            
+            document.getElementById('result').style.display = 'block';
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+        
+        document.getElementById('restart-btn').addEventListener('click', function() {
+            document.getElementById('quiz-form').reset();
+            document.getElementById('result').style.display = 'none';
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
